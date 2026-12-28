@@ -25,14 +25,16 @@ Nothing unverified ever serves — on this channel too.
   .nojekyll     GitHub Pages must serve the files as they are
   CNAME         not present yet — two-phase attach, see below
 
-## CNAME / thewhitehatter.com — two-phase attach
+## CNAME / thewhitehatter.ai — two-phase attach
 
-The apex currently resolves to a parking lander, so a CNAME file *now* would turn
-`iamgodofall.github.io` into a 301 into a dead end. The domain gets attached in
-one move, after DNS:
+`thewhitehatter.ai` is the canonical domain (thewhitehatter.com is taken — parked
+on dead AWS ELB IPs, never ours). A CNAME file *now*, before the domain is
+registered and resolving, would turn `iamgodofall.github.io` into a 301 into a
+dead end. The domain gets attached in one move, after purchase:
 
-1. point the apex A records at GitHub Pages (see DNS below),
-2. add `CNAME` containing `thewhitehatter.com` — from that moment the apex
+1. register `thewhitehatter.ai`, then point the apex A records at GitHub Pages
+   (see DNS below),
+2. add `CNAME` containing `thewhitehatter.ai` — from that moment the apex
    serves this site and `iamgodofall.github.io` 301s to it.
 
 Until then this address serves the bridge directly, byte-verified.
@@ -51,5 +53,5 @@ to the static deploy, and keep this bridge as the plain `iamgodofall.github.io` 
 
 ## DNS
 
-  thewhitehatter.com        A      185.199.108.153 · .109.153 · .110.153 · .111.153
-  www.thewhitehatter.com    CNAME  iamgodofall.github.io
+  thewhitehatter.ai        A      185.199.108.153 · .109.153 · .110.153 · .111.153
+  www.thewhitehatter.ai    CNAME  iamgodofall.github.io
