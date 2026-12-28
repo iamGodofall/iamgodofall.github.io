@@ -22,8 +22,20 @@ Nothing unverified ever serves — on this channel too.
 ## Files
 
   index.html    the bridge (pin: 422,629 B, sha256 174426fe…)
-  CNAME         thewhitehatter.com — attaches the apex domain to this site
   .nojekyll     GitHub Pages must serve the files as they are
+  CNAME         not present yet — two-phase attach, see below
+
+## CNAME / thewhitehatter.com — two-phase attach
+
+The apex currently resolves to a parking lander, so a CNAME file *now* would turn
+`iamgodofall.github.io` into a 301 into a dead end. The domain gets attached in
+one move, after DNS:
+
+1. point the apex A records at GitHub Pages (see DNS below),
+2. add `CNAME` containing `thewhitehatter.com` — from that moment the apex
+   serves this site and `iamgodofall.github.io` 301s to it.
+
+Until then this address serves the bridge directly, byte-verified.
 
 ## After a canary redeploy
 
