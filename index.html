@@ -55,12 +55,24 @@ a{color:var(--green)}
     if (bytes.byteLength !== PIN.bytes) return false;
     return toHex(await crypto.subtle.digest("SHA-256", bytes)) === PIN.sha256;
   };
+
+  // No <base>: with one, every hash link on the page (#protocol, #pillars, ...)
+  // would resolve to the mirror and send visitors there. Instead, the relative
+  // references that belong to the mirror (link icons, CSS/JS image URLs, the
+  // /api endpoints) are made absolute — assets and calls still reach the
+  // mirror, links stay on this address.
+  const ROOT = MIRROR.slice(0, -1);
+  const absolutize = (h) => h
+    .replace(/(<link\b[^>]*?\bhref=")\//g, (m, p) => p + ROOT + "/")
+    .replace(/url\((["'])\//g, (m, q) => "url(" + q + ROOT + "/")
+    .replace(/(["'])\/api\//g, (m, q) => q + ROOT + "/api/")
+    .replace(/(["'])\/img\//g, (m, q) => q + ROOT + "/img/");
+
   const render = (html) => {
-    // Relative asset URLs (img/, svg, icons) resolve against the mirror, not this address.
     // The hero cue ("THE SHIELD SYSTEM") is hidden, not removed: the shield panel sits right below the hero.
-    const withBase = html.replace(/<head(\s[^>]*)?>/i, (m, a) => "<head" + (a || "") + '><base href="' + MIRROR + '"><style>.hero-cue{display:none!important}</style>' + PATCH);
+    const withHead = absolutize(html).replace(/<head(\s[^>]*)?>/i, (m, a) => "<head" + (a || "") + "><style>.hero-cue{display:none!important}</style>" + PATCH);
     document.open();
-    document.write(withBase);
+    document.write(withHead);
     document.close();
   };
   const bail = () => {

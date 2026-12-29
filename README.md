@@ -11,8 +11,9 @@ name: no workflow, no Pages enablement, no admin API. That is the whole reason i
 1. fetches the page from the live transport mirror,
 2. checks **byte size and SHA-256 in the browser before anything renders**
    against the pin inside the file,
-3. renders it (relative asset URLs resolve against the mirror), and keeps a
-   verified copy in `localStorage` for instant repeat visits,
+3. renders it — asset and API URLs are rewritten to the mirror, while every
+   link stays on this address — and keeps a verified copy in `localStorage`
+   for instant repeat visits,
 4. and on **any** failure refuses to serve and asks for a reload.
 
 Nothing unverified ever serves — on this channel too.
