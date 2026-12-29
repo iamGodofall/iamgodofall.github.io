@@ -1,4 +1,22 @@
-# AEGIS — byte-verified bridge (iamgodofall.github.io)
+# AEGIS — The White Hatter
+
+**Agentic cyber defense for your estate.** An agentic white hat built to detect,
+expose, profile, and repair against malicious agentic agents — elite defense for
+the agentic age.
+
+## The standing terms
+
+- First report within **48 hours** of any paid engagement — every time.
+- **7-day refund, no questions asked** — the report you received stays yours either way.
+- A human signs every send.
+- Byte-verified delivery: every page is checked against its SHA-256 pin before
+  it renders — **nothing unverified ever serves**.
+
+Engage a tier from the console this channel serves: **https://iamgodofall.github.io**
+
+---
+
+## About this repository
 
 This repository is a **user-site GitHub Pages channel** for AEGIS — The White Hatter.
 GitHub publishes `<user>.github.io` automatically from a public repository of this
