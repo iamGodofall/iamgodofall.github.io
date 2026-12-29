@@ -43,6 +43,11 @@ a{color:var(--green)}
   const PAGE = MIRROR + "aegis-page.bin";
   const PIN = { bytes: 422629, sha256: "174426fe1028895c869511b2bacec78a48da51e86ffad3c435b446a7f623a006" };
 
+  // On this channel the monthly tier stays on the invoice rail: a one-time
+  // PayPal.Me charge cannot bill monthly. Tiers 01/02 keep their PayPal rail.
+  const WATCH_TO = "mailto:landinwest@gmail.com?subject=AEGIS%20RETAINER%20-%20TIER%2003%20WATCH%20IT&body=ESTATE%20%28DOMAIN%29%3A%20%0A%0ATIER%3A%2003%20-%20WATCH%20IT%20-%20continuous%20surface%20watch%20%28from%20%2449%2Fmo%29%0ANOTES%3A%20%0A%0A-%20sent%20from%20the%20AEGIS%20engagement%20console.%20a%20human%20signs%20every%20send.";
+  const PATCH = `<script>document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('[data-pay="watch"]');if(!b)return;b.setAttribute('href',${JSON.stringify(WATCH_TO)});b.removeAttribute('target');b.removeAttribute('rel');var l=b.querySelector('[data-pay-lbl]');if(l)l.textContent='invoice by email';});<\/script>`;
+
   const $s = (m) => { const e = document.getElementById("s"); if (e) e.textContent = m; };
   const toHex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
   const verified = async (bytes) => {
@@ -52,7 +57,7 @@ a{color:var(--green)}
   const render = (html) => {
     // Relative asset URLs (img/, svg, icons) resolve against the mirror, not this address.
     // The hero cue ("THE SHIELD SYSTEM") is hidden, not removed: the shield panel sits right below the hero.
-    const withBase = html.replace(/<head(\s[^>]*)?>/i, (m, a) => "<head" + (a || "") + '><base href="' + MIRROR + '"><style>.hero-cue{display:none!important}</style>');
+    const withBase = html.replace(/<head(\s[^>]*)?>/i, (m, a) => "<head" + (a || "") + '><base href="' + MIRROR + '"><style>.hero-cue{display:none!important}</style>' + PATCH);
     document.open();
     document.write(withBase);
     document.close();
