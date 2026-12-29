@@ -68,9 +68,37 @@ a{color:var(--green)}
     .replace(/(["'])\/api\//g, (m, q) => q + ROOT + "/api/")
     .replace(/(["'])\/img\//g, (m, q) => q + ROOT + "/img/");
 
+  // OPSEC guard: no click on this address may ever leave for the mirror. An
+  // anchor whose href carries the mirror origin — baked in by a future page
+  // revision, or rebuilt later by the page's own scripts — is rewritten to its
+  // in-page fragment, and a capture-phase listener catches anything that slips
+  // back in after DOMContentLoaded. Fails safe: a guard hit keeps the visitor
+  // on this address instead of letting them follow the link out.
+  const GUARD = `<script>document.addEventListener('DOMContentLoaded',function(){
+    var O=${JSON.stringify(ROOT)},HOST=O.slice(O.indexOf('//')+2);
+    function tail(h){
+      var p=null,c;
+      if(h.indexOf(O)===0){c=h.charAt(O.length);if(c===''||c==='/'||c==='?'||c==='#')p=h.slice(O.length)}
+      else{var q='//'+HOST;if(h.indexOf(q)===0){c=h.charAt(q.length);if(c===''||c==='/'||c==='?'||c==='#')p=h.slice(q.length)}}
+      return p
+    }
+    function frag(h){var r=tail(h)||'';while(r.charAt(0)==='/')r=r.slice(1);var i=r.indexOf('#');return i>=0?r.slice(i):'#'}
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'),function(a){
+      var h=a.getAttribute('href')||'';
+      if(tail(h)!==null){a.setAttribute('href',frag(h));a.removeAttribute('target')}
+    });
+    document.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t.tagName!=='A')t=t.parentElement;
+      if(!t)return;
+      var h=t.getAttribute('href')||'';
+      if(tail(h)!==null){e.preventDefault();e.stopPropagation();var f=frag(h);if(f==='#'){window.scrollTo(0,0)}else{window.location.hash=f}}
+    },true)
+  });<\/script>`;
+
   const render = (html) => {
     // The hero cue ("THE SHIELD SYSTEM") is hidden, not removed: the shield panel sits right below the hero.
-    const withHead = absolutize(html).replace(/<head(\s[^>]*)?>/i, (m, a) => "<head" + (a || "") + "><style>.hero-cue{display:none!important}</style>" + PATCH);
+    const withHead = absolutize(html).replace(/<head(\s[^>]*)?>/i, (m, a) => "<head" + (a || "") + "><style>.hero-cue{display:none!important}</style>" + PATCH + GUARD);
     document.open();
     document.write(withHead);
     document.close();
