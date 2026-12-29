@@ -23,35 +23,16 @@ Nothing unverified ever serves — on this channel too.
 
   index.html    the bridge (pin: 422,629 B, sha256 174426fe…)
   .nojekyll     GitHub Pages must serve the files as they are
-  CNAME         not present yet — two-phase attach, see below
 
-## CNAME / thewhitehatter.ai — two-phase attach
+## Custom domain
 
-`thewhitehatter.ai` is the canonical domain (thewhitehatter.com is taken — parked
-on dead AWS ELB IPs, never ours). A CNAME file *now*, before the domain is
-registered and resolving, would turn `iamgodofall.github.io` into a 301 into a
-dead end. The domain gets attached in one move, after purchase:
-
-1. register `thewhitehatter.ai`, then point the apex A records at GitHub Pages
-   (see DNS below),
-2. add `CNAME` containing `thewhitehatter.ai` — from that moment the apex
-   serves this site and `iamgodofall.github.io` 301s to it.
-
-Until then this address serves the bridge directly, byte-verified.
+The scanner's canonical address is **https://thewhitehatter.com**. It is served
+from the dedicated deployment repository
+[iamGodofall/thewhitehatter.github.io](https://github.com/iamGodofall/thewhitehatter.github.io),
+which carries its own verified bridge and the domain attachment. This channel
+stays a plain bridge at `iamgodofall.github.io` and holds no domain records.
 
 ## After a canary redeploy
 
-  1. update `PIN` in `index.html` (new size + sha256 from the manifest line for index.html),
+  1. update `PIN` in `index.html` (new size + sha256 from the manifest line for the page),
   2. commit — a changed pin invalidates the cache key, so clients refetch and re-verify.
-
-## Hand-over to the permanent static deploy
-
-`iamGodofall/AEGIS` carries a workflow (see `aegis-workflow-source.txt` there) that
-deploys the real 12-file delivery set to GitHub Pages as static bytes. Once that
-site is live, **delete `CNAME` from this repository** so the custom domain moves
-to the static deploy, and keep this bridge as the plain `iamgodofall.github.io` address.
-
-## DNS
-
-  thewhitehatter.ai        A      185.199.108.153 · .109.153 · .110.153 · .111.153
-  www.thewhitehatter.ai    CNAME  iamgodofall.github.io
